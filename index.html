@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, Lesly ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        /* Estilos generales y fondo */
+        body {
+            background-color: #fce4ec;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Contenedor del celular (marco exterior) */
+        .phone-container {
+            position: relative;
+            width: 300px;
+            height: 600px;
+            background-color: #333;
+            border-radius: 40px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            box-sizing: border-box;
+            z-index: 20;
+            animation: pulse 2s infinite;
+        }
+
+        /* Efecto de pulso para el celular */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 0, 0, 0.3); }
+            50% { transform: scale(1.02); box-shadow: 0 0 40px rgba(216, 27, 96, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 0, 0, 0.3); }
+        }
+
+        /* Pantalla del celular */
+        .phone-screen {
+            width: 95%;
+            height: 95%;
+            background-color: #000;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Video y overlay de la pantalla */
+        .video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none; /* Oculto por defecto */
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex; /* Visible por defecto */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 30;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .overlay-text {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .overlay-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .overlay-button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            animation: bounceIn 1s ease-in-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        #yes-button {
+            background-color: #d81b60;
+            color: #fff;
+        }
+
+        #no-button {
+            background-color: #9c27b0;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        #surprise-button {
+            display: none;
+            background-color: #ffb74d; /* Color naranja */
+            color: #333;
+        }
+
+        /* Mensaje de sorpresa en la pantalla del celular */
+        .surprise-message {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .surprise-message-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d81b60;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Detalles del celular y adornos */
+        .phone-container::before { content: ''; position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 80px; height: 8px; background-color: #222; border-radius: 10px; }
+        .phone-container::after { content: ''; position: absolute; top: 25px; left: 50px; width: 10px; height: 10px; background-color: #222; border-radius: 50%; }
+
+        .decoration { font-size: 3rem; position: absolute; animation: float 10s infinite ease-in-out; opacity: 0.8; cursor: default; z-index: 1; user-select: none; }
+        .decoration.heart { top: 15%; left: 10%; animation-duration: 12s; animation-delay: -1s; }
+        .decoration.star { top: 30%; right: 5%; animation-duration: 10s; animation-delay: -3s; }
+        .decoration.flower { bottom: 20%; left: 25%; animation-duration: 15s; animation-delay: -2s; }
+        .decoration.gift { bottom: 10%; right: 20%; animation-duration: 11s; animation-delay: -4s; }
+        .decoration.note { top: 5%; right: 30%; animation-duration: 13s; animation-delay: -0.5s; }
+        .decoration.sparkle { bottom: 5%; left: 5%; animation-duration: 10s; animation-delay: -5s; }
+        .decoration.balloons { top: 25%; left: 40%; animation-duration: 14s; animation-delay: -6s; }
+        .decoration.ring { bottom: 40%; right: 15%; animation-duration: 9s; animation-delay: -7s; }
+
+        .name-float { font-family: 'Dancing Script', cursive; font-size: 4rem; color: #d81b60; position: absolute; opacity: 0.9; z-index: 1; user-select: none; animation: floatName 18s infinite ease-in-out; }
+        .name-float.alvaro { top: 50%; left: 5%; animation-delay: -2s; transform: translateY(-50%) rotate(-10deg); }
+        .name-float.lesly { bottom: 50%; right: 5%; animation-delay: -8s; transform: translateY(50%) rotate(10deg); }
+        
+        @keyframes float { 0% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-20px, -15px) rotate(5deg); } 50% { transform: translate(0, -30px) rotate(-5deg); } 75% { transform: translate(20px, -15px) rotate(5deg); } 100% { transform: translate(0, 0) rotate(0deg); } }
+        @keyframes floatName { 0% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(50px, -30px) rotate(5deg); } 50% { transform: translate(0, -60px) rotate(-5deg); } 75% { transform: translate(-50px, -30px) rotate(5deg); } 100% { transform: translate(0, 0) rotate(0deg); } }
+
+        /* Media queries */
+        @media (max-width: 600px) {
+            .phone-container { width: 250px; height: 500px; }
+            .decoration { font-size: 2rem; }
+            .name-float { font-size: 3rem; }
+            .overlay-text { font-size: 1.2rem; }
+            .overlay-button { font-size: 0.9rem; }
+            .surprise-message-text { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-screen">
+            <video id="my-video" class="video" controls muted playsinline>
+                <source id="video-source" src="" type="video/mp4">
+                Tu navegador no soporta el video.
+            </video>
+            <div id="video-overlay" class="overlay">
+                <span id="overlay-message" class="overlay-text">¡Te espera una sorpresa al final del camino! ¿Quieres verlo?</span>
+                <div class="overlay-buttons">
+                    <button id="yes-button" class="overlay-button">Sí</button>
+                    <button id="no-button" class="overlay-button">No</button>
+                    <button id="surprise-button" class="overlay-button" style="display: none;">Llegaste a la sorpresa</button>
+                </div>
+            </div>
+            <div id="surprise-message" class="surprise-message">
+                <span class="surprise-message-text">Si llegaste acá es porque te quería decir que eres mi persona favorita.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="decoration heart">❤️</div>
+    <div class="decoration star">✨</div>
+    <div class="decoration flower">🌸</div>
+    <div class="decoration gift">🎁</div>
+    <div class="decoration note">🎵</div>
+    <div class="decoration sparkle">💫</div>
+    <div class="decoration balloons">🎈</div>
+    <div class="decoration ring">❤️</div>
+    <span class="name-float alvaro">Alvaro</span>
+    <span class="name-float lesly">Lesly</span>
+
+    <script>
+        const video = document.getElementById('my-video');
+        const videoSource = document.getElementById('video-source');
+        const overlay = document.getElementById('video-overlay');
+        const overlayMessage = document.getElementById('overlay-message');
+        const yesButton = document.getElementById('yes-button');
+        const noButton = document.getElementById('no-button');
+        const surpriseButton = document.getElementById('surprise-button');
+        const surpriseMessage = document.getElementById('surprise-message');
+
+        let noClickCount = 0;
+        let yesClickCount = 0;
+
+        const noMessages = [
+            'No te rindas, la sorpresa te está esperando...',
+            '¿Segura que no quieres ver el camino hasta el final?',
+            '¡No seas así, solo es un paso más!',
+            'Parece que el camino no tiene un "No" en esta dirección...',
+        ];
+
+        // Lógica de finalización del video
+        video.addEventListener('ended', () => {
+            overlay.style.display = 'flex';
+            if (yesClickCount === 2) {
+                yesButton.style.display = 'none';
+                noButton.style.display = 'none';
+                surpriseButton.style.display = 'block';
+                overlayMessage.textContent = '¡Ya viste el camino! Ahora, es el momento de la verdad...';
+            } else {
+                yesButton.style.display = 'block';
+                noButton.style.display = 'block';
+                surpriseButton.style.display = 'none';
+                overlayMessage.textContent = '¡Qué bien! Ya casi llegas... ¿Otra vez?';
+            }
+        });
+
+        // Lógica para el botón 'Sí'
+        yesButton.addEventListener('click', () => {
+            if (yesClickCount >= 2) return;
+
+            yesClickCount++;
+            overlay.style.display = 'none';
+            video.style.display = 'block';
+
+            if (yesClickCount === 1) {
+                videoSource.src = 'lesly.mp4';
+            } else if (yesClickCount === 2) {
+                videoSource.src = 'alvaro.mp4';
+            }
+            
+            video.load();
+            video.play();
+            
+            noClickCount = 0;
+            noButton.style.position = 'static';
+            noButton.removeEventListener('mouseover', moveNoButton);
+        });
+
+        // Lógica para el botón 'No'
+        noButton.addEventListener('click', () => {
+            if (noClickCount >= noMessages.length) {
+                overlayMessage.textContent = 'Tu única opción es continuar hacia la sorpresa...';
+                return;
+            }
+            
+            overlayMessage.textContent = noMessages[noClickCount];
+            noClickCount++;
+            if (noClickCount >= 3) {
+                noButton.addEventListener('mouseover', moveNoButton);
+            }
+        });
+
+        // Lógica del botón de sorpresa
+        surpriseButton.addEventListener('click', () => {
+            overlay.style.display = 'none';
+            video.style.display = 'none';
+            showSurpriseMessage();
+        });
+
+        function moveNoButton() {
+            const screen = document.querySelector('.phone-screen');
+            const buttonRect = noButton.getBoundingClientRect();
+            const screenRect = screen.getBoundingClientRect();
+            
+            let newX, newY;
+            
+            do {
+                newX = Math.random() * (screenRect.width - buttonRect.width);
+                newY = Math.random() * (screenRect.height - buttonRect.height);
+            } while (
+                newX < yesButton.getBoundingClientRect().width + 20
+            );
+
+            noButton.style.position = 'absolute';
+            noButton.style.left = `${newX}px`;
+            noButton.style.top = `${newY}px`;
+        }
+
+        function showSurpriseMessage() {
+            surpriseMessage.style.display = 'flex';
+            setTimeout(() => {
+                surpriseMessage.style.opacity = '1';
+                setTimeout(() => {
+                    resetPage();
+                }, 5000); // Muestra el mensaje por 5 segundos
+            }, 50);
+        }
+
+        function resetPage() {
+            surpriseMessage.style.opacity = '0';
+            setTimeout(() => {
+                surpriseMessage.style.display = 'none';
+                video.style.display = 'block';
+                yesClickCount = 0;
+                noClickCount = 0;
+                overlayMessage.textContent = '¡Te espera una sorpresa al final del camino! ¿Quieres verlo?';
+                yesButton.style.display = 'block';
+                noButton.style.display = 'block';
+                surpriseButton.style.display = 'none';
+                video.currentTime = 0;
+                video.pause();
+                video.style.display = 'none';
+                overlay.style.display = 'flex';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
